@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-white text-slate-700 antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-navy;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-600 ring-offset-2 ring-offset-white;
+  }
+}
+
+@layer components {
+  .rc-link {
+    @apply font-medium text-brand-600 underline-offset-4 hover:text-brand-700 hover:underline;
+  }
+
+  .rc-input {
+    @apply block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800
+      shadow-sm transition placeholder:text-slate-400
+      focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/30
+      disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400;
+  }
+
+  .rc-input-error {
+    @apply border-red-400 focus:border-red-500 focus:ring-red-500/30;
+  }
+}
+
+/* Printing / PDF export: show only the resume preview, full A4 width. */
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  html,
+  body {
+    height: auto;
+    background: #ffffff;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .resume-print-root,
+  .resume-print-root * {
+    visibility: visible !important;
+  }
+
+  .resume-print-root {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 210mm;
+    max-width: 210mm;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

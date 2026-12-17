@@ -1,0 +1,26 @@
+# --- Node / frontend ---
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.local
+
+# --- Java / backend ---
+backend/target/
+*.class
+.mvn/wrapper/maven-wrapper.jar
+
+# --- Env & secrets ---
+.env
+.env.local
+*.env
+!.env.example
+
+# --- IDE / OS ---
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# --- Local tooling (downloaded Maven etc.) ---
+.tools/
